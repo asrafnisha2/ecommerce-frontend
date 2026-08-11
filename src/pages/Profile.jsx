@@ -16,7 +16,9 @@ function Profile() {
       try {
         const response = await axiosInstance.get("/profile");
 
-        const user = response.data.user || response.data.profile;
+        const user =
+          response.data.user ||
+          response.data.profile;
 
         setProfile(user);
 
@@ -64,7 +66,10 @@ function Profile() {
           "Profile updated successfully"
       );
     } catch (error) {
-      console.error("Update profile error:", error);
+      console.error(
+        "Update profile error:",
+        error
+      );
 
       setError(
         error.response?.data?.message ||
@@ -74,54 +79,154 @@ function Profile() {
   };
 
   if (loading) {
-    return <p>Loading profile...</p>;
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+
+          <p className="mt-4 text-gray-600">
+            Loading profile...
+          </p>
+        </div>
+      </div>
+    );
   }
 
   if (!profile && error) {
-    return <p>{error}</p>;
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+        <div className="bg-white rounded-xl shadow-sm border p-6 max-w-md w-full text-center">
+          <p className="text-red-600">
+            {error}
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div>
-      <h2>My Profile</h2>
+    <div className="min-h-screen bg-gray-50">
 
-      {message && <p>{message}</p>}
+      <div className="bg-white border-b">
+        <div className="max-w-5xl mx-auto px-4 py-8">
 
-      {error && <p>{error}</p>}
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+            My Profile
+          </h1>
 
-      <form onSubmit={handleUpdate}>
-        <div>
-          <label>Name</label>
-          <br />
+          <p className="mt-2 text-gray-600">
+            Manage your account information
+          </p>
 
-          <input
-            type="text"
-            value={name}
-            onChange={(e) =>
-              setName(e.target.value)
-            }
-          />
+        </div>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-4 py-10">
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <div className="bg-white rounded-xl shadow-sm border p-6">
+
+            <div className="flex flex-col items-center text-center">
+
+              <div className="w-24 h-24 rounded-full bg-blue-100 flex items-center justify-center">
+
+                <span className="text-3xl font-bold text-blue-600">
+                  {name
+                    ? name.charAt(0).toUpperCase()
+                    : "U"}
+                </span>
+
+              </div>
+
+              <h2 className="text-xl font-bold text-gray-900 mt-4">
+                {name || "User"}
+              </h2>
+
+              <p className="text-gray-500 text-sm mt-1">
+                {email}
+              </p>
+
+              <div className="mt-4 px-4 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium">
+                Active Account
+              </div>
+
+            </div>
+
+          </div>
+
+          <div className="md:col-span-2 bg-white rounded-xl shadow-sm border p-6">
+
+            <h2 className="text-xl font-semibold text-gray-900 mb-6">
+              Account Information
+            </h2>
+
+            {message && (
+              <div className="bg-green-50 border border-green-200 text-green-700 rounded-lg p-3 mb-5">
+                {message}
+              </div>
+            )}
+
+            {error && (
+              <div className="bg-red-50 border border-red-200 text-red-600 rounded-lg p-3 mb-5">
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleUpdate}>
+
+              <div className="mb-5">
+
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Full Name
+                </label>
+
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) =>
+                    setName(e.target.value)
+                  }
+                  className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  placeholder="Enter your name"
+                />
+
+              </div>
+
+              <div className="mb-6">
+
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Email Address
+                </label>
+
+                <input
+                  type="email"
+                  value={email}
+                  disabled
+                  className="w-full border border-gray-200 bg-gray-100 text-gray-500 rounded-lg px-4 py-3 cursor-not-allowed"
+                />
+
+                <p className="text-xs text-gray-500 mt-2">
+                  Email address cannot be changed.
+                </p>
+
+              </div>
+
+              <button
+                type="submit"
+                className="w-full sm:w-auto bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition"
+              >
+                Update Profile
+              </button>
+
+            </form>
+
+          </div>
+
         </div>
 
-        <br />
+      </div>
 
-        <div>
-          <label>Email</label>
-          <br />
-
-          <input
-            type="email"
-            value={email}
-            disabled
-          />
-        </div>
-
-        <br />
-
-        <button type="submit">
-          Update Profile
-        </button>
-      </form>
     </div>
   );
 }

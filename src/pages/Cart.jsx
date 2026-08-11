@@ -230,9 +230,7 @@ function Cart() {
                     <div className="flex items-center gap-3 mt-4">
 
                       <button
-                        onClick={() =>
-                          handleDecrease(item)
-                        }
+                        onClick={() => handleDecrease(item)}
                         disabled={item.quantity <= 1}
                         className="w-9 h-9 rounded-lg border border-gray-300 font-bold hover:bg-gray-100 disabled:opacity-40"
                       >
@@ -244,12 +242,9 @@ function Cart() {
                       </span>
 
                       <button
-                        onClick={() =>
-                          handleIncrease(item)
-                        }
+                        onClick={() => handleIncrease(item)}
                         disabled={
-                          item.quantity >=
-                          item.product.stock
+                          item.quantity >= item.product.stock
                         }
                         className="w-9 h-9 rounded-lg border border-gray-300 font-bold hover:bg-gray-100 disabled:opacity-40"
                       >
@@ -290,22 +285,20 @@ function Cart() {
               <div className="flex justify-between text-xl font-bold">
                 <span>Total</span>
 
-                <span>
-                  ₹{totalAmount}
-                </span>
+                <span>₹{totalAmount}</span>
               </div>
 
-              <button
-                className="w-full mt-5 bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700"
+              <Link
+                to="/checkout"
+                className="block w-full mt-5 bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 text-center"
               >
                 Proceed to Checkout
-              </button>
+              </Link>
 
             </div>
 
           </div>
         )}
-
       </div>
     </div>
   );

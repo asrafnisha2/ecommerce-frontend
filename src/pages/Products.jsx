@@ -68,7 +68,6 @@ function Products() {
   return (
     <div className="min-h-screen bg-gray-50">
 
-      {/* Header */}
       <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 py-8">
 
@@ -85,14 +84,12 @@ function Products() {
 
       <div className="max-w-7xl mx-auto px-4 py-8">
 
-        {/* Filters */}
         <div className="bg-white rounded-xl shadow-sm border p-5 mb-8">
 
           <h2 className="text-lg font-semibold text-gray-900 mb-4">
             Search & Filter
           </h2>
 
-          {/* Search */}
           <form
             onSubmit={handleSearch}
             className="flex flex-col sm:flex-row gap-3 mb-4"
@@ -113,7 +110,6 @@ function Products() {
             </button>
           </form>
 
-          {/* Other Filters */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
 
             <input
@@ -179,7 +175,6 @@ function Products() {
           </div>
         </div>
 
-        {/* Loading */}
         {loading && (
           <div className="text-center py-10">
             <p className="text-gray-600">
@@ -188,14 +183,12 @@ function Products() {
           </div>
         )}
 
-        {/* Error */}
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-600 rounded-lg p-4 mb-6">
             {error}
           </div>
         )}
 
-        {/* Products */}
         {!loading && !error && (
           <>
             {products.length === 0 ? (
@@ -217,7 +210,6 @@ function Products() {
                     className="bg-white rounded-xl shadow-sm border overflow-hidden hover:shadow-lg transition"
                   >
 
-                    {/* Image */}
                     <div className="h-56 bg-gray-100 flex items-center justify-center">
 
                       {product.image ? (
@@ -234,7 +226,6 @@ function Products() {
 
                     </div>
 
-                    {/* Product Info */}
                     <div className="p-5">
 
                       <p className="text-sm text-blue-600 font-medium">
@@ -269,7 +260,6 @@ function Products() {
 
                       </div>
 
-                      {/* Button */}
                       <Link
                         to={`/products/${product._id}`}
                         className="block text-center bg-blue-600 text-white mt-5 px-4 py-2.5 rounded-lg font-medium hover:bg-blue-700"

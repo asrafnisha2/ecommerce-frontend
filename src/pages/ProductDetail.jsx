@@ -134,7 +134,6 @@ function ProductDetail() {
 
       <div className="max-w-6xl mx-auto px-4 py-8">
 
-        {/* Back */}
         <Link
           to="/products"
           className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-6"
@@ -146,7 +145,6 @@ function ProductDetail() {
 
           <div className="grid grid-cols-1 md:grid-cols-2">
 
-            {/* Product Image */}
             <div className="bg-gray-100 min-h-[350px] md:min-h-[500px] flex items-center justify-center">
 
               {product.image ? (
@@ -163,25 +161,20 @@ function ProductDetail() {
 
             </div>
 
-            {/* Product Details */}
             <div className="p-6 md:p-10">
 
-              {/* Category */}
               <p className="text-blue-600 font-medium">
                 {product.category}
               </p>
 
-              {/* Name */}
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2">
                 {product.name}
               </h1>
 
-              {/* Price */}
               <p className="text-3xl font-bold text-gray-900 mt-6">
                 ₹{product.price}
               </p>
 
-              {/* Description */}
               <div className="mt-6">
                 <h3 className="text-lg font-semibold text-gray-900">
                   Description
@@ -192,7 +185,6 @@ function ProductDetail() {
                 </p>
               </div>
 
-              {/* Stock */}
               <div className="mt-6">
                 {product.stock > 0 ? (
                   <p className="text-green-600 font-medium">
@@ -205,7 +197,6 @@ function ProductDetail() {
                 )}
               </div>
 
-              {/* Quantity */}
               {product.stock > 0 && (
                 <div className="mt-6">
 
@@ -241,21 +232,18 @@ function ProductDetail() {
                 </div>
               )}
 
-              {/* Success Message */}
               {message && (
                 <div className="mt-5 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">
                   {message}
                 </div>
               )}
 
-              {/* Error Message */}
               {error && product && (
                 <div className="mt-5 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
                   {error}
                 </div>
               )}
 
-              {/* Add to Cart */}
               <button
                 onClick={handleAddToCart}
                 disabled={
@@ -270,7 +258,6 @@ function ProductDetail() {
                   : "Add to Cart"}
               </button>
 
-              {/* View Cart */}
               {isAuthenticated && (
                 <Link
                   to="/cart"
